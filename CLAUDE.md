@@ -194,13 +194,15 @@ commentaires de code, échanges avec le propriétaire.
   `nl-court`, écart resserré dans `site.css`, sinon le menu passe sur deux lignes entre 981 et
   1100 px), menu mobile, pied de page (« La maison »), sitemap, `llms.txt`.
 - Inscription : lien Revoila `https://client.revoila.app/enroll/f1d5def5-29cc-4fd4-a2d2-1c4eb551ab06`
-  (langue selon le navigateur) et QR code SVG en ligne (même lien, npm `qrcode`). Les deux
-  boutons « Ma carte sur iPhone · Apple Wallet » / « … Android · Google Wallet » mènent au même
-  formulaire (Revoila détecte l'appareil ; aucun paramètre pour présélectionner le wallet) ; le
-  bouton de l'appareil du visiteur passe en corail et en premier (JS). **Pas de badges officiels
-  Apple / Google** : Google exige que son bouton appelle directement son API, Apple réserve le
-  sien à l'ajout d'un pass ; ici on passe d'abord par un formulaire. Ne jamais publier un lien
-  `client.revoila.app/refer/…` ni `api.revoila.app/wallet/…` : ils sont personnels.
+  (langue selon le navigateur) et QR code SVG en ligne (même lien, npm `qrcode`). **Badges
+  officiels** Apple (« Ajouter à l'app Cartes Apple », nom français d'Apple Wallet) et Google
+  (« Ajouter au Google Wallet »), demandés par le propriétaire le 2026-11-30, dans
+  `assets/photos/carte-fidelite/badge-*-fr.svg` : fichiers des marques **non modifiés**, même
+  hauteur, **jamais animés** (ni entrée GSAP, ni `.reveal`, ni survol), pas d'ombre ni de version
+  atténuée. Les deux mènent au même formulaire Revoila (il détecte l'appareil ; aucun paramètre
+  pour présélectionner le wallet) ; le JS met seulement le badge de l'appareil du visiteur en
+  premier. Écart connu : Google demande que son bouton appelle directement son API. Ne jamais
+  publier un lien `client.revoila.app/refer/…` ni `api.revoila.app/wallet/…` : ils sont personnels.
 - Visuel : bannière 1128 × 480 de la carte (dépôt Holding, `documents/modeles/carte-fidelite/`)
   → `assets/photos/carte-fidelite/carte-fidelite-pigeard.*` ; image de partage
   `og-carte-fidelite.*` (`tools/affiches/og-carte-fidelite.html`, `rendu-visuel.mjs`). Le logo

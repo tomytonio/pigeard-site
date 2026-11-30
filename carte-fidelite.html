@@ -44,12 +44,17 @@
   - Politique de confidentialité Revoila (client.revoila.app/fr/privacy, mise à jour du
     17 novembre 2026) et conditions d'utilisation : aucun paiement via Revoila ; le commerçant
     est responsable de traitement distinct ; données conservées pendant la durée de l'adhésion.
-  - Boutons : les badges officiels « Ajouter à Apple Wallet » / « Ajouter à Google Wallet » ne
-    sont pas utilisés. Google exige que son bouton appelle directement une API Google Wallet
-    (developers.google.com/wallet/retail/loyalty-cards/resources/brand-guidelines, lu le
-    2026-11-30) et Apple réserve son badge à l'ajout du pass ; ici le lien mène d'abord au
-    formulaire d'inscription. Noms écrits « Apple Wallet » et « Google Wallet » (règles de nom
-    des deux marques ; « Google Wallet » n'est pas traduit en France).
+  - Badges officiels, à la demande du propriétaire (2026-11-30), fichiers non modifiés :
+    Apple « FR_Add_to_Apple_Wallet_RGB_102921.svg » (« Ajouter à l'app Cartes Apple »,
+    developer.apple.com/wallet/add-to-apple-wallet-guidelines/, archive téléchargée le 2026-11-30)
+    et Google « frFR_add_to_google_wallet_add-wallet-badge.svg »
+    (developers.google.com/wallet/retail/loyalty-cards/resources/brand-guidelines). Règles
+    appliquées : badges fournis tels quels, même hauteur, ni animation ni ombre, pas de version
+    atténuée, placés près de la carte. Écart connu : Google demande que son bouton appelle
+    directement une API Google Wallet ; ici le lien passe d'abord par le formulaire Revoila, qui
+    ajoute ensuite la carte au wallet.
+  - « Se met à jour toute seule » : politique de confidentialité Revoila (« émettre et mettre à
+    jour votre pass wallet », jeton de notification Apple « afin de maintenir votre pass à jour »).
   - Visuel de la carte : bannière 1128 × 480 « Carte de fidélité — Lunettes & lentilles »
     composée pour Revoila (dépôt Holding-A.Pigeard, documents/modeles/carte-fidelite/,
     2026-11-29). Le logo Revoila du code fourni (hébergé chez Google) n'est pas chargé : c'est le
@@ -91,7 +96,7 @@
    "name": "La carte de fidélité est-elle payante ?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Non, elle est gratuite. Elle se crée en ligne en quelques secondes et s'ajoute à Apple Wallet sur iPhone ou à Google Wallet sur Android, sans application à télécharger."
+    "text": "Non, elle est gratuite. Elle se crée en ligne en quelques secondes et s'ajoute à Apple Wallet sur iPhone ou à Google Wallet sur Android. Aucune application n'est nécessaire, et la carte se met à jour toute seule : votre cagnotte s'affiche à jour après chaque achat."
    }
   },
   {
@@ -180,19 +185,12 @@
 .cf-carte figcaption .hand{display:block;font-size:1.9rem;transform:rotate(-2deg)}
 .cf-carte figcaption small{display:block;margin-top:6px;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 
-/* ── boutons « ma carte sur iPhone / Android » ── */
-.cf-wallets{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.cf-wallet{flex:1 1 230px;max-width:300px;display:inline-flex;align-items:center;gap:14px;min-height:58px;padding:10px 18px 10px 16px;border-radius:16px;background:var(--creme);color:var(--encre);border:1px solid var(--creme);transition:transform .35s var(--ease),box-shadow .35s,background .35s,border-color .35s,color .35s}
-.cf-wallet:hover{transform:translateY(-2px);box-shadow:0 12px 30px -10px rgba(231,221,203,.45)}
-.cf-wallet svg{width:22px;height:22px;flex-shrink:0}
-.cf-wallet span{display:flex;flex-direction:column;line-height:1.15;text-align:left}
-.cf-wallet small{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.72}
-.cf-wallet b{font-family:var(--serif);font-size:1.12rem;font-weight:700}
-.cf-wallet .arr{margin-left:auto;font-size:1rem}
-/* appareil reconnu : son bouton passe en corail, l'autre en contour */
-.cf-wallets.is-detecte .cf-wallet{background:transparent;color:var(--blanc-chaud);border-color:var(--ligne)}
-.cf-wallets.is-detecte .cf-wallet.is-mien{background:var(--corail);border-color:var(--corail);color:#0E0D0B}
-.cf-wallets.is-detecte .cf-wallet.is-mien:hover{background:#FF7A72;box-shadow:0 12px 30px -8px rgba(255,98,91,.6)}
+/* ── badges officiels Apple / Google (fichiers fournis par les marques, non modifiés :
+   ni animation, ni ombre, ni variante atténuée ; espace libre ≥ 0,1 × hauteur chez Apple, 8 dp chez Google) ── */
+.cf-badges{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:32px}
+.cf-badge{display:inline-block;line-height:0;border-radius:10px}
+.cf-badge img{display:block;height:52px;width:auto}
+.cf-badge:focus-visible{outline:2px solid var(--corail);outline-offset:4px}
 
 /* ── atouts ── */
 .cf-atouts{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
@@ -272,8 +270,8 @@
   .cf-atout{padding:20px 14px}
   .cf-atout strong{font-size:1.15rem}
   .cf-atout span{font-size:.8rem}
-  .cf-wallets{flex-direction:column}
-  .cf-wallet{width:100%;max-width:none;flex:none}
+  .cf-badges{gap:12px}
+  .cf-badge img{height:48px}
   .cf-pastille{font-size:.62rem;padding:6px 11px;letter-spacing:.1em}
   .cf-bons{gap:12px}
   .cf-bon{padding:22px 12px}
@@ -321,11 +319,11 @@
       <span class="cf-pill" id="heroPill" data-lancement="2027-01-01"><i aria-hidden="true"></i><span>Nouveau · dès le 1er janvier 2027</span></span>
       <h1 id="heroH1" style="margin-top:22px">Chaque achat vous rapporte <em style="font-style:italic;color:var(--corail)">5&nbsp;%</em>.</h1>
       <p class="lede" id="heroLede" style="max-width:50ch">La carte fidélité Pigeard tient dans votre téléphone&nbsp;: 5&nbsp;€ offerts dès sa création, puis 5&nbsp;% de chaque achat à partir de 10&nbsp;€ en cashback, sans date d'expiration, dans nos trois magasins.</p>
-      <div class="cf-wallets" id="heroWallets">
-        <a class="cf-wallet" data-os="ios" href="https://client.revoila.app/enroll/f1d5def5-29cc-4fd4-a2d2-1c4eb551ab06" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg><span><small>Ma carte sur iPhone</small><b>Apple Wallet</b></span><span class="arr" aria-hidden="true">↗</span></a>
-        <a class="cf-wallet" data-os="android" href="https://client.revoila.app/enroll/f1d5def5-29cc-4fd4-a2d2-1c4eb551ab06" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg><span><small>Ma carte sur Android</small><b>Google Wallet</b></span><span class="arr" aria-hidden="true">↗</span></a>
+      <div class="cf-badges" id="heroWallets">
+        <a class="cf-badge" data-os="ios" href="https://client.revoila.app/enroll/f1d5def5-29cc-4fd4-a2d2-1c4eb551ab06" target="_blank" rel="noopener"><img src="assets/photos/carte-fidelite/badge-apple-wallet-fr.svg" alt="Ajouter à l'app Cartes Apple (Apple Wallet) — iPhone" width="167" height="52"></a>
+        <a class="cf-badge" data-os="android" href="https://client.revoila.app/enroll/f1d5def5-29cc-4fd4-a2d2-1c4eb551ab06" target="_blank" rel="noopener"><img src="assets/photos/carte-fidelite/badge-google-wallet-fr.svg" alt="Ajouter au Google Wallet — Android" width="188" height="52"></a>
       </div>
-      <p class="cf-sous" id="heroSous"><strong>Gratuite</strong>, sans application à télécharger<span class="cf-ordi"> · <a href="#obtenir" style="text-decoration:underline;text-underline-offset:3px">sur ordinateur, scannez le QR code</a></span></p>
+      <p class="cf-sous" id="heroSous"><strong>Gratuite</strong>, aucune application à télécharger&nbsp;: la carte se met à jour toute seule<span class="cf-ordi"> · <a href="#obtenir" style="text-decoration:underline;text-underline-offset:3px">sur ordinateur, scannez le QR code</a></span></p>
     </div>
     <figure class="cf-carte" id="heroCarte">
       <div class="cf-scene">
@@ -361,7 +359,7 @@
         <div class="cf-num">01 — Comment ça marche</div>
         <h2 class="cf-h2">Trois gestes,<br>et votre fidélité <em>compte</em>.</h2>
       </div>
-      <p>Pas de carte en plastique à oublier, pas d'application à installer&nbsp;: votre carte vit dans le portefeuille de votre téléphone.</p>
+      <p>Pas de carte en plastique à oublier, aucune application à installer&nbsp;: votre carte vit dans le portefeuille de votre téléphone et se met à jour toute seule après chaque achat.</p>
     </div>
     <div class="cf-etapes">
       <div class="cf-etape reveal">
@@ -414,18 +412,18 @@
      ══════════════════════════════════════════ -->
 <section class="sec" id="obtenir" style="scroll-margin-top:90px">
   <div class="wrap">
-    <div class="cf-obtenir reveal">
+    <div class="cf-obtenir">
       <div>
-        <div class="cf-num">03 — Ma carte</div>
+        <div class="reveal"><div class="cf-num">03 — Ma carte</div>
         <h2 class="cf-h2">Votre carte,<br>en quelques <em>secondes</em>.</h2>
-        <p style="color:var(--creme);margin-top:20px;max-width:50ch">Sur votre téléphone, touchez le bouton qui correspond à votre appareil&nbsp;: un court formulaire, et la carte rejoint votre portefeuille numérique avec 5&nbsp;€ de bienvenue.</p>
-        <div class="cf-wallets" id="obtenirWallets">
-          <a class="cf-wallet" data-os="ios" href="https://client.revoila.app/enroll/f1d5def5-29cc-4fd4-a2d2-1c4eb551ab06" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg><span><small>Ma carte sur iPhone</small><b>Apple Wallet</b></span><span class="arr" aria-hidden="true">↗</span></a>
-          <a class="cf-wallet" data-os="android" href="https://client.revoila.app/enroll/f1d5def5-29cc-4fd4-a2d2-1c4eb551ab06" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg><span><small>Ma carte sur Android</small><b>Google Wallet</b></span><span class="arr" aria-hidden="true">↗</span></a>
+        <p style="color:var(--creme);margin-top:20px;max-width:50ch">Sur votre téléphone, touchez le bouton de votre appareil&nbsp;: un court formulaire, et la carte rejoint votre portefeuille numérique avec 5&nbsp;€ de bienvenue.</p></div>
+        <div class="cf-badges" id="obtenirWallets">
+          <a class="cf-badge" data-os="ios" href="https://client.revoila.app/enroll/f1d5def5-29cc-4fd4-a2d2-1c4eb551ab06" target="_blank" rel="noopener"><img src="assets/photos/carte-fidelite/badge-apple-wallet-fr.svg" alt="Ajouter à l'app Cartes Apple (Apple Wallet) — iPhone" width="167" height="52"></a>
+          <a class="cf-badge" data-os="android" href="https://client.revoila.app/enroll/f1d5def5-29cc-4fd4-a2d2-1c4eb551ab06" target="_blank" rel="noopener"><img src="assets/photos/carte-fidelite/badge-google-wallet-fr.svg" alt="Ajouter au Google Wallet — Android" width="188" height="52"></a>
         </div>
         <p class="cf-rgpd">L'inscription se fait sur le site de Revoila, notre prestataire de carte de fidélité&nbsp;: vos nom, e-mail, date de naissance et magasin servent à gérer votre carte et vos avantages. Ce site ne transmet aucune donnée avant votre clic. <a href="mentions-legales.html#carte-fidelite">Vos données et vos droits</a>.</p>
       </div>
-      <div class="cf-qr">
+      <div class="cf-qr reveal">
         <a href="https://client.revoila.app/enroll/f1d5def5-29cc-4fd4-a2d2-1c4eb551ab06" target="_blank" rel="noopener" aria-label="Obtenir ma carte de fidélité (QR code)"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h41v41H0z"/><path stroke="#111111" d="M2 2.5h7m3 0h3m3 0h2m3 0h1m1 0h1m2 0h1m3 0h7M2 3.5h1m5 0h1m2 0h5m1 0h1m1 0h1m2 0h2m3 0h1m1 0h2m1 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m1 0h2m3 0h1m2 0h1m4 0h1m2 0h1m2 0h2m1 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m1 0h2m6 0h2m4 0h1m2 0h2m1 0h1m1 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m1 0h2m1 0h3m3 0h3m1 0h3m4 0h1m1 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m1 0h6m1 0h3m9 0h1m2 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M10 9.5h3m2 0h6m1 0h2m2 0h1m1 0h1m1 0h1M2 10.5h1m1 0h5m2 0h2m2 0h1m2 0h1m2 0h1m4 0h3m3 0h5M4 11.5h2m3 0h1m2 0h1m1 0h1m2 0h1m2 0h1m1 0h4m5 0h1m3 0h3M3 12.5h2m1 0h1m1 0h2m2 0h1m1 0h1m2 0h3m1 0h1m1 0h1m4 0h2m2 0h1m4 0h2M4 13.5h1m4 0h1m7 0h1m2 0h4m2 0h1m1 0h1m2 0h1m1 0h1m4 0h1M2 14.5h1m3 0h1m1 0h3m1 0h1m1 0h2m1 0h5m4 0h4m1 0h2m1 0h5M3 15.5h2m1 0h1m3 0h3m2 0h2m4 0h3m1 0h1m2 0h1m4 0h1m3 0h1M2 16.5h1m5 0h3m1 0h3m1 0h2m2 0h1m2 0h1m2 0h2m1 0h1m1 0h5m2 0h1M3 17.5h4m2 0h1m2 0h1m3 0h1m1 0h1m3 0h2m1 0h1m2 0h3m1 0h3M2 18.5h2m3 0h2m2 0h2m2 0h1m1 0h1m2 0h3m2 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1M4 19.5h2m1 0h1m2 0h1m2 0h3m1 0h2m5 0h3m1 0h1m4 0h1m1 0h1m1 0h1M5 20.5h1m1 0h4m3 0h1m1 0h1m3 0h1m1 0h1m1 0h1m2 0h3m1 0h1m2 0h1m1 0h3M2 21.5h3m1 0h2m4 0h1m2 0h2m1 0h1m4 0h2m4 0h2m1 0h2m4 0h1M2 22.5h1m1 0h1m2 0h2m2 0h1m2 0h2m3 0h1m4 0h1m1 0h7m1 0h3M2 23.5h1m1 0h1m4 0h1m1 0h1m4 0h1m1 0h6m1 0h2m3 0h1m4 0h1m1 0h1M3 24.5h2m2 0h2m1 0h1m2 0h1m1 0h5m2 0h1m1 0h1m3 0h2m1 0h1m1 0h3m2 0h1M5 25.5h3m1 0h2m1 0h1m2 0h1m1 0h7m2 0h1m3 0h5m2 0h2M4 26.5h5m3 0h1m3 0h3m2 0h1m1 0h1m3 0h2m2 0h2m1 0h1m1 0h2M2 27.5h1m2 0h1m1 0h1m1 0h2m3 0h2m1 0h1m2 0h1m1 0h2m1 0h3m2 0h1m2 0h1m1 0h1M2 28.5h1m1 0h1m1 0h3m1 0h3m1 0h2m1 0h2m2 0h1m1 0h2m2 0h3m6 0h3M2 29.5h1m1 0h4m1 0h1m1 0h1m1 0h5m2 0h5m3 0h1m2 0h3m1 0h1M2 30.5h1m2 0h1m1 0h2m5 0h1m1 0h2m1 0h3m2 0h1m1 0h13M10 31.5h4m4 0h1m2 0h2m2 0h1m3 0h2m3 0h2M2 32.5h7m5 0h1m1 0h2m2 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1M2 33.5h1m5 0h1m1 0h2m1 0h2m2 0h2m2 0h1m6 0h1m1 0h1m3 0h2m1 0h2M2 34.5h1m1 0h3m1 0h1m1 0h2m3 0h1m1 0h1m2 0h1m1 0h4m1 0h8m1 0h3M2 35.5h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h3m6 0h3m3 0h2m1 0h1m1 0h1m1 0h1M2 36.5h1m1 0h3m1 0h1m1 0h2m2 0h3m5 0h1m1 0h1m1 0h1m10 0h2M2 37.5h1m5 0h1m2 0h2m2 0h2m1 0h1m4 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m2 0h1M2 38.5h7m1 0h1m2 0h2m1 0h1m2 0h1m2 0h1m1 0h1m1 0h4m1 0h2m1 0h1m1 0h3"/></svg></a>
         <p>Sur ordinateur&nbsp;? Scannez ce code avec l'appareil photo de votre téléphone.</p>
       </div>
@@ -439,7 +437,7 @@
     <h2>Vos questions</h2>
   </div>
   <div class="faq">
-    <details class="faq-item reveal"><summary>La carte de fidélité est-elle payante ?</summary><p>Non, elle est gratuite. Elle se crée en ligne en quelques secondes et s'ajoute à Apple Wallet sur iPhone ou à Google Wallet sur Android, sans application à télécharger.</p></details>
+    <details class="faq-item reveal"><summary>La carte de fidélité est-elle payante ?</summary><p>Non, elle est gratuite. Elle se crée en ligne en quelques secondes et s'ajoute à Apple Wallet sur iPhone ou à Google Wallet sur Android. Aucune application n'est nécessaire, et la carte se met à jour toute seule : votre cagnotte s'affiche à jour après chaque achat.</p></details>
     <details class="faq-item reveal"><summary>Combien me rapporte la carte ?</summary><p>5 € vous sont offerts dès la création de votre carte. Ensuite, 5 % de chaque achat à partir de 10 € vous reviennent en cashback, crédités sur votre carte lorsque nous la scannons en caisse.</p></details>
     <details class="faq-item reveal"><summary>Ma cagnotte a-t-elle une date d'expiration ?</summary><p>Non. Votre cagnotte n'expire pas, et elle est valable dans nos trois magasins : <a href="opticien-nogent-le-rotrou.html">Nogent-le-Rotrou</a>, <a href="opticien-brou.html">Brou</a> et <a href="opticien-la-loupe.html">La Loupe</a>.</p></details>
     <details class="faq-item reveal"><summary>Comment fonctionne le parrainage ?</summary><p>À la création de votre carte, vous recevez par e-mail votre lien de parrainage personnel. Envoyez-le à un proche : quand il crée sa carte grâce à ce lien, vous recevez chacun 10 € de cashback à sa première visite en magasin. L'offre est réservée aux personnes qui rejoignent le programme pour la première fois.</p></details>
@@ -491,22 +489,22 @@
   if(pill){var t=pill.getAttribute('data-lancement').split('-');
     if(Date.now()>=new Date(+t[0],+t[1]-1,+t[2]).getTime()) pill.lastElementChild.textContent='Dans nos 3 magasins';}
 
-  /* Appareil reconnu : son bouton passe devant et en corail (sans JS ou sur ordinateur : deux boutons égaux). */
+  /* Appareil reconnu : son badge passe en premier (aspect inchangé ; sans JS ou sur ordinateur : Apple puis Google). */
   var ua=navigator.userAgent||'', os='';
   if(/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)) os='ios';
   else if(/Android/.test(ua)) os='android';
   if(os){
-    document.querySelectorAll('.cf-wallets').forEach(function(g){
+    document.querySelectorAll('.cf-ordi').forEach(function(e){e.hidden=true;});
+    document.querySelectorAll('.cf-badges').forEach(function(g){
       var mien=g.querySelector('[data-os="'+os+'"]');
-      if(!mien) return;
-      g.classList.add('is-detecte'); mien.classList.add('is-mien'); g.insertBefore(mien,g.firstChild);
+      if(mien) g.insertBefore(mien,g.firstChild);
     });
   }
 })();
 if(window.PIGEARD && !PIGEARD.reduce && window.gsap){
   /* Entrée hero (éléments sans .reveal : animés uniquement ici) */
   gsap.from('#heroH1',{y:60,autoAlpha:0,filter:'blur(14px)',duration:1.6,ease:'expo.out',delay:.15});
-  gsap.from('#heroPill,#heroLede,#heroWallets,#heroSous',{y:24,autoAlpha:0,duration:1,ease:'power3.out',stagger:.12,delay:.45});
+  gsap.from('#heroPill,#heroLede,#heroSous',{y:24,autoAlpha:0,duration:1,ease:'power3.out',stagger:.12,delay:.45});
   gsap.from('#carteObjet',{y:70,rotation:-14,autoAlpha:0,duration:1.5,ease:'expo.out',delay:.3});
   gsap.from('#heroCarte .cf-pastille,#heroCarte figcaption',{scale:.6,autoAlpha:0,duration:.9,ease:'back.out(1.8)',stagger:.12,delay:1.1});
 
