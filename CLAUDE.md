@@ -113,7 +113,8 @@ commentaires de code, échanges avec le propriétaire.
   Playwright — `rendu-story.mjs` (1080×1920), `rendu-affiche.mjs` (A3
   portrait, PNG 300 dpi + PDF), `rendu-a4.mjs` (A4 `paysage` ou `portrait`,
   PNG 300 dpi + PDF) ou `rendu-ecran.mjs` (écrans : PNG en définition simple
-  et double, ex. 1080×1920 + 2160×3840) ; `rendu-visuel.mjs` (taille libre → JPEG +
+  et double, ex. 1080×1920 + 2160×3840 ; 5e argument facultatif : ancre `'#variante'` lue par
+  le HTML) ; `rendu-visuel.mjs` (taille libre → JPEG +
   WebP) pour les visuels publiés sur le site (galeries des fiches marques) ;
   `rendu-transparent.mjs` (fond transparent → PNG + WebP, zone rognée par sélecteur). Le blason du Golf du Perche y est redessiné en
   vectoriel (`logo-golf-du-perche.svg`). Visuels produits : la photo fournie
@@ -221,6 +222,14 @@ commentaires de code, échanges avec le propriétaire.
   partir du 1er janvier, JS en bas de `index.html`), titre « Votre fidélité, récompensée », les 5
   avantages en liste, boutons « Découvrir la carte » (page) et « Obtenir ma carte » (lien Revoila
   direct), illustration « pass » (`loading="lazy"`). Styles `.fid-*` dans le `<style>` de `index.html`.
+- **Écran vitrine 9:16** (2026-11-30) : `tools/affiches/carte-fidelite-ecran-vitrine-9x16.html` →
+  PNG 1080×1920 et 2160×3840, en deux versions : pastille « Nouveau · dès le 1er janvier 2027 »
+  (`node rendu-ecran.mjs carte-fidelite-ecran-vitrine-9x16.html carte-fidelite-ecran-vitrine-9x16
+  1080 1920`, jusqu'au 31/12/2026) et « Nouveau dans nos 3 magasins » (même commande, sortie
+  `carte-fidelite-ecran-vitrine-9x16-permanente`, 5e argument `'#permanente'`). Carte (bannière)
+  en avant, 5 avantages en liste, grand QR code d'inscription (code Revoila tel quel, décodé et
+  vérifié sur les rendus) avec les badges Apple / Google (Apple prévoit son badge sur un support
+  imprimé accompagné d'un QR code). Nouveau lien d'inscription → refaire le QR et les rendus.
 - RGPD : flux F11 de l'état des lieux, paragraphe `mentions-legales.html#carte-fidelite`.
 - Changement d'avantage (taux, bienvenue, parrainage, seuil) : mettre à jour
   `carte-fidelite.html` (meta, og, twitter, JSON-LD, liste de l'en-tête, pastilles, étapes,
