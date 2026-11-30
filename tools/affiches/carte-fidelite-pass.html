@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Carte fidélité Pigeard — visuel « pass »</title>
+<!-- Visuel de la carte de fidélité telle qu'elle s'affiche dans un portefeuille numérique
+     (Apple Wallet / Google Wallet), fond transparent, pour carte-fidelite.html :
+       node rendu-transparent.mjs carte-fidelite-pass.html ../../assets/photos/carte-fidelite/carte-fidelite-pass 440 700 2 .pass
+     ILLUSTRATION, pas une capture : la mise en page réelle dépend du téléphone et de Revoila.
+     - fond #171717 : couleur principale du programme dans la configuration publique Revoila
+       (page d'inscription, lue le 2026-11-30, « primaryColor »: "#171717") ;
+     - bandeau : bannière de la carte (assets/photos/carte-fidelite/carte-fidelite-pigeard.png) ;
+     - « Cagnotte 5,00 € » : solde d'une carte qui vient d'être créée (bonus de bienvenue de 5 €,
+       configuration publique Revoila « welcomeBonus » 5 €, annonce du propriétaire 2026-11-30) ;
+     - QR code : lien d'inscription Revoila (le même que sur la page), pas un code de membre :
+       le scanner ouvre l'inscription ;
+     - autres champs : avantages annoncés par le propriétaire le 2026-11-30. -->
+<link rel="stylesheet" href="../../assets/css/fonts.css">
+<style>
+  :root{--fond:#171717;--blanc:#F5F1EA;--gris:#9A958C;--corail:#FF625B;--ligne:rgba(245,241,234,.12)}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:440px;height:700px;background:transparent}
+  body{display:flex;align-items:center;justify-content:center;font-family:'Karla',system-ui,sans-serif}
+  .pass{width:400px;border-radius:22px;background:var(--fond);color:var(--blanc);overflow:hidden;
+        box-shadow:0 0 0 1px rgba(245,241,234,.14) inset}
+  .tete{display:flex;align-items:center;justify-content:space-between;padding:20px 22px 16px}
+  .tete img{height:30px;width:auto;display:block}
+  .champ small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gris)}
+  .champ b{display:block;font-size:21px;font-weight:600;line-height:1.15;margin-top:3px;font-variant-numeric:lining-nums}
+  .tete .champ{text-align:right}
+  .tete .champ b{font-size:24px;color:var(--corail)}
+  .bandeau{display:block;width:100%;height:auto}
+  .champs{display:grid;grid-template-columns:1fr auto;gap:16px 18px;padding:18px 22px 4px}
+  .champs .d{text-align:right}
+  .champs b{font-size:18px}
+  .sep{height:1px;background:var(--ligne);margin:14px 22px 0}
+  .code{display:flex;flex-direction:column;align-items:center;padding:20px 22px 22px}
+  .code .qr{width:148px;height:148px;background:#fff;border-radius:12px;padding:8px}
+  .code .qr svg{display:block;width:100%;height:100%}
+  .code p{margin-top:10px;font-size:12px;letter-spacing:.08em;color:var(--gris)}
+</style>
+</head>
+<body>
+<div class="pass">
+  <div class="tete">
+    <img src="../../assets/brand/pigeard-logo-white.svg" alt="Pigeard">
+    <div class="champ"><small>Cagnotte</small><b>5,00&nbsp;€</b></div>
+  </div>
+  <img class="bandeau" src="../../assets/photos/carte-fidelite/carte-fidelite-pigeard.png" alt="">
+  <div class="champs">
+    <div class="champ"><small>Membre</small><b>Votre prénom</b></div>
+    <div class="champ d"><small>Cashback</small><b>5&nbsp;%</b></div>
+    <div class="champ"><small>Parrainage</small><b>10&nbsp;€ + 10&nbsp;€</b></div>
+    <div class="champ d"><small>Expiration</small><b>Aucune</b></div>
+  </div>
+  <div class="sep"></div>
+  <div class="code">
+    <div class="qr"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h41v41H0z"/><path stroke="#111111" d="M2 2.5h7m3 0h3m3 0h2m3 0h1m1 0h1m2 0h1m3 0h7M2 3.5h1m5 0h1m2 0h5m1 0h1m1 0h1m2 0h2m3 0h1m1 0h2m1 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m1 0h2m3 0h1m2 0h1m4 0h1m2 0h1m2 0h2m1 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m1 0h2m6 0h2m4 0h1m2 0h2m1 0h1m1 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m1 0h2m1 0h3m3 0h3m1 0h3m4 0h1m1 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m1 0h6m1 0h3m9 0h1m2 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M10 9.5h3m2 0h6m1 0h2m2 0h1m1 0h1m1 0h1M2 10.5h1m1 0h5m2 0h2m2 0h1m2 0h1m2 0h1m4 0h3m3 0h5M4 11.5h2m3 0h1m2 0h1m1 0h1m2 0h1m2 0h1m1 0h4m5 0h1m3 0h3M3 12.5h2m1 0h1m1 0h2m2 0h1m1 0h1m2 0h3m1 0h1m1 0h1m4 0h2m2 0h1m4 0h2M4 13.5h1m4 0h1m7 0h1m2 0h4m2 0h1m1 0h1m2 0h1m1 0h1m4 0h1M2 14.5h1m3 0h1m1 0h3m1 0h1m1 0h2m1 0h5m4 0h4m1 0h2m1 0h5M3 15.5h2m1 0h1m3 0h3m2 0h2m4 0h3m1 0h1m2 0h1m4 0h1m3 0h1M2 16.5h1m5 0h3m1 0h3m1 0h2m2 0h1m2 0h1m2 0h2m1 0h1m1 0h5m2 0h1M3 17.5h4m2 0h1m2 0h1m3 0h1m1 0h1m3 0h2m1 0h1m2 0h3m1 0h3M2 18.5h2m3 0h2m2 0h2m2 0h1m1 0h1m2 0h3m2 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1M4 19.5h2m1 0h1m2 0h1m2 0h3m1 0h2m5 0h3m1 0h1m4 0h1m1 0h1m1 0h1M5 20.5h1m1 0h4m3 0h1m1 0h1m3 0h1m1 0h1m1 0h1m2 0h3m1 0h1m2 0h1m1 0h3M2 21.5h3m1 0h2m4 0h1m2 0h2m1 0h1m4 0h2m4 0h2m1 0h2m4 0h1M2 22.5h1m1 0h1m2 0h2m2 0h1m2 0h2m3 0h1m4 0h1m1 0h7m1 0h3M2 23.5h1m1 0h1m4 0h1m1 0h1m4 0h1m1 0h6m1 0h2m3 0h1m4 0h1m1 0h1M3 24.5h2m2 0h2m1 0h1m2 0h1m1 0h5m2 0h1m1 0h1m3 0h2m1 0h1m1 0h3m2 0h1M5 25.5h3m1 0h2m1 0h1m2 0h1m1 0h7m2 0h1m3 0h5m2 0h2M4 26.5h5m3 0h1m3 0h3m2 0h1m1 0h1m3 0h2m2 0h2m1 0h1m1 0h2M2 27.5h1m2 0h1m1 0h1m1 0h2m3 0h2m1 0h1m2 0h1m1 0h2m1 0h3m2 0h1m2 0h1m1 0h1M2 28.5h1m1 0h1m1 0h3m1 0h3m1 0h2m1 0h2m2 0h1m1 0h2m2 0h3m6 0h3M2 29.5h1m1 0h4m1 0h1m1 0h1m1 0h5m2 0h5m3 0h1m2 0h3m1 0h1M2 30.5h1m2 0h1m1 0h2m5 0h1m1 0h2m1 0h3m2 0h1m1 0h13M10 31.5h4m4 0h1m2 0h2m2 0h1m3 0h2m3 0h2M2 32.5h7m5 0h1m1 0h2m2 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1M2 33.5h1m5 0h1m1 0h2m1 0h2m2 0h2m2 0h1m6 0h1m1 0h1m3 0h2m1 0h2M2 34.5h1m1 0h3m1 0h1m1 0h2m3 0h1m1 0h1m2 0h1m1 0h4m1 0h8m1 0h3M2 35.5h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h3m6 0h3m3 0h2m1 0h1m1 0h1m1 0h1M2 36.5h1m1 0h3m1 0h1m1 0h2m2 0h3m5 0h1m1 0h1m1 0h1m10 0h2M2 37.5h1m5 0h1m2 0h2m2 0h2m1 0h1m4 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m2 0h1M2 38.5h7m1 0h1m2 0h2m1 0h1m2 0h1m2 0h1m1 0h1m1 0h4m1 0h2m1 0h1m1 0h3"/></svg></div>
+    <p>Présentez ce code en caisse</p>
+  </div>
+</div>
+</body>
+</html>

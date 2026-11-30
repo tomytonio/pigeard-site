@@ -114,7 +114,8 @@ commentaires de code, échanges avec le propriétaire.
   portrait, PNG 300 dpi + PDF), `rendu-a4.mjs` (A4 `paysage` ou `portrait`,
   PNG 300 dpi + PDF) ou `rendu-ecran.mjs` (écrans : PNG en définition simple
   et double, ex. 1080×1920 + 2160×3840) ; `rendu-visuel.mjs` (taille libre → JPEG +
-  WebP) pour les visuels publiés sur le site (galeries des fiches marques). Le blason du Golf du Perche y est redessiné en
+  WebP) pour les visuels publiés sur le site (galeries des fiches marques) ;
+  `rendu-transparent.mjs` (fond transparent → PNG + WebP, zone rognée par sélecteur). Le blason du Golf du Perche y est redessiné en
   vectoriel (`logo-golf-du-perche.svg`). Visuels produits : la photo fournie
   est détourée sur fond transparent (ex. `brett-le-mans-classic-2026-monture.png`)
   et le logo de la marque vient de son site officiel (ex. `logo-brett.png`) ;
@@ -203,14 +204,21 @@ commentaires de code, échanges avec le propriétaire.
   pour présélectionner le wallet) ; le JS met seulement le badge de l'appareil du visiteur en
   premier. Écart connu : Google demande que son bouton appelle directement son API. Ne jamais
   publier un lien `client.revoila.app/refer/…` ni `api.revoila.app/wallet/…` : ils sont personnels.
-- Visuel : bannière 1128 × 480 de la carte (dépôt Holding, `documents/modeles/carte-fidelite/`)
-  → `assets/photos/carte-fidelite/carte-fidelite-pigeard.*` ; image de partage
+- Visuels : en tête de page, **illustration « pass »** de la carte dans un téléphone
+  (`tools/affiches/carte-fidelite-pass.html` → `assets/photos/carte-fidelite/carte-fidelite-pass.png|webp`,
+  fond transparent, `node rendu-transparent.mjs carte-fidelite-pass.html
+  ../../assets/photos/carte-fidelite/carte-fidelite-pass 440 700 2 .pass`) : fond #171717 (couleur
+  du programme chez Revoila), bandeau = bannière 1128 × 480 de la carte (dépôt Holding,
+  `documents/modeles/carte-fidelite/` → `carte-fidelite-pigeard.*`), cagnotte 5,00 € (bonus de
+  bienvenue), QR code d'inscription ; légende « Illustration ». Image de partage
   `og-carte-fidelite.*` (`tools/affiches/og-carte-fidelite.html`, `rendu-visuel.mjs`). Le logo
   du code Revoila (hébergé chez Google) n'est pas chargé : aucune ressource tierce.
+- Avantages en **liste à puces** dans l'en-tête (demande du propriétaire : plus lisible qu'une
+  phrase) ; le bandeau d'atouts qui répétait la liste a été retiré.
 - RGPD : flux F11 de l'état des lieux, paragraphe `mentions-legales.html#carte-fidelite`.
 - Changement d'avantage (taux, bienvenue, parrainage, seuil) : mettre à jour
-  `carte-fidelite.html` (meta, og, twitter, JSON-LD, hero, pastilles, atouts, étapes,
-  parrainage, FAQ), `llms.txt` et l'image de partage.
+  `carte-fidelite.html` (meta, og, twitter, JSON-LD, liste de l'en-tête, pastilles, étapes,
+  parrainage, FAQ), `llms.txt`, le visuel « pass » et l'image de partage.
 
 ## Équipe : aperçu de l'accueil (depuis le 2026-10-08)
 
