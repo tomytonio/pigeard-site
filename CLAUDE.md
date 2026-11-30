@@ -194,8 +194,9 @@ commentaires de code, échanges avec le propriétaire.
   **6e onglet du menu** (« Carte fidélité », « Fidélité » sous 1240 px : classes `nl-long` /
   `nl-court`, écart resserré dans `site.css`, sinon le menu passe sur deux lignes entre 981 et
   1100 px), menu mobile, pied de page (« La maison »), sitemap, `llms.txt`.
-- Inscription : lien Revoila `https://client.revoila.app/enroll/f1d5def5-29cc-4fd4-a2d2-1c4eb551ab06`
-  (langue selon le navigateur) et QR code SVG en ligne (même lien, npm `qrcode`). **Badges
+- Inscription : lien Revoila `https://client.revoila.app/enroll/a39790f9-c9c0-4f22-81fa-715c67052049`
+  (langue selon le navigateur ; **nouvelle carte du 2026-11-30**, l'ancien lien `f1d5def5-…` ne doit plus
+  servir) et QR code SVG en ligne repris tel quel du code Revoila (contenu décodé = ce lien). **Badges
   officiels** Apple (« Ajouter à l'app Cartes Apple », nom français d'Apple Wallet) et Google
   (« Ajouter au Google Wallet »), demandés par le propriétaire le 2026-11-30, dans
   `assets/photos/carte-fidelite/badge-*-fr.svg` : fichiers des marques **non modifiés**, même
@@ -207,7 +208,7 @@ commentaires de code, échanges avec le propriétaire.
 - Visuels : en tête de page, **illustration « pass »** de la carte dans un téléphone
   (`tools/affiches/carte-fidelite-pass.html` → `assets/photos/carte-fidelite/carte-fidelite-pass.png|webp`,
   fond transparent, `node rendu-transparent.mjs carte-fidelite-pass.html
-  ../../assets/photos/carte-fidelite/carte-fidelite-pass 440 700 2 .pass`) : fond #171717 (couleur
+  ../../assets/photos/carte-fidelite/carte-fidelite-pass 440 700 2 .pass`) : fond #1f1f1f (couleur
   du programme chez Revoila), bandeau = bannière 1128 × 480 de la carte (dépôt Holding,
   `documents/modeles/carte-fidelite/` → `carte-fidelite-pigeard.*`), cagnotte 5,00 € (bonus de
   bienvenue), QR code d'inscription ; légende « Illustration ». Image de partage
@@ -215,10 +216,17 @@ commentaires de code, échanges avec le propriétaire.
   du code Revoila (hébergé chez Google) n'est pas chargé : aucune ressource tierce.
 - Avantages en **liste à puces** dans l'en-tête (demande du propriétaire : plus lisible qu'une
   phrase) ; le bandeau d'atouts qui répétait la liste a été retiré.
+- **Accueil** : section `#fidelite` juste **après les avis** (demande du propriétaire, 2026-11-30) :
+  pastille « Nouveau · dès le 1er janvier 2027 » (remplacée par « Nouveau dans nos 3 magasins » à
+  partir du 1er janvier, JS en bas de `index.html`), titre « Votre fidélité, récompensée », les 5
+  avantages en liste, boutons « Découvrir la carte » (page) et « Obtenir ma carte » (lien Revoila
+  direct), illustration « pass » (`loading="lazy"`). Styles `.fid-*` dans le `<style>` de `index.html`.
 - RGPD : flux F11 de l'état des lieux, paragraphe `mentions-legales.html#carte-fidelite`.
 - Changement d'avantage (taux, bienvenue, parrainage, seuil) : mettre à jour
   `carte-fidelite.html` (meta, og, twitter, JSON-LD, liste de l'en-tête, pastilles, étapes,
-  parrainage, FAQ), `llms.txt`, le visuel « pass » et l'image de partage.
+  parrainage, FAQ), la section `#fidelite` de `index.html`, `llms.txt`, le visuel « pass » et
+  l'image de partage. Changement de lien d'inscription : `carte-fidelite.html` (6 liens + QR
+  code), `index.html` (bouton « Obtenir ma carte ») et le QR code du visuel « pass » (à re-rendre).
 
 ## Équipe : aperçu de l'accueil (depuis le 2026-10-08)
 
