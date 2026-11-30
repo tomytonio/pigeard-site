@@ -98,7 +98,8 @@ commentaires de code, échanges avec le propriétaire.
   le survol affiche le trait vert de la page active. Fond derrière les liens
   contrôlé sur toutes les pages (luminance max 77/255 : contraste ≥ 6:1). Menu téléphone (`.mobile-menu a`) en **Karla 600**
   (`--sans`) au lieu du Playfair, jugé plus moderne. Contrôlé sans débordement
-  de 320 px à 1920 px.
+  de 320 px à 1920 px. Depuis le 2026-11-30, 6e onglet « Carte fidélité » (voir
+  « Carte de fidélité Revoila ») : 16 px d'espace au plus étroit (981 px).
 - **Année automatique** (bloc « Année en cours » de `site.js`, 2026-11-12) : le
   « © AAAA » du pied de page et le compteur « ans de métier » de l'accueil
   (`data-depuis="1863"`) suivent l'année du visiteur. Le texte du HTML
@@ -178,6 +179,38 @@ commentaires de code, échanges avec le propriétaire.
   - Vérifié en local (Playwright) : 320 → 1920 px sans chevauchement, bornes
     de dates en fuseau Europe/Paris, clavier, une fois par visite, i/s
     inchangées pendant l'animation (CPU ×4).
+
+## Carte de fidélité Revoila (depuis le 2026-11-30)
+
+- Programme des **3 magasins à partir du 1er janvier 2027** (propriétaire, 2026-11-30) :
+  carte gratuite dans Apple Wallet / Google Wallet, **5 € de bienvenue** crédités à la
+  création, **5 % de cashback** sur chaque achat à partir de 10 €, **parrainage 10 € + 10 €**
+  (versés à la première visite du filleul), **sans date d'expiration**. Confirmé par la
+  configuration publique du programme sur la page d'inscription Revoila (`welcomeBonus` 5,
+  `cashbackRate` 0,05, parrainage 10 / 10, date de naissance obligatoire). Modalités
+  d'utilisation de la cagnotte non précisées → non écrites.
+- Page `carte-fidelite.html` (sources en commentaire du `<head>`, FAQ + JSON-LD identiques),
+  **6e onglet du menu** (« Carte fidélité », « Fidélité » sous 1240 px : classes `nl-long` /
+  `nl-court`, écart resserré dans `site.css`, sinon le menu passe sur deux lignes entre 981 et
+  1100 px), menu mobile, pied de page (« La maison »), sitemap, `llms.txt`.
+- Inscription : lien Revoila `https://client.revoila.app/enroll/f1d5def5-29cc-4fd4-a2d2-1c4eb551ab06`
+  (langue selon le navigateur) et QR code SVG en ligne (même lien, npm `qrcode`). **Badges
+  officiels** Apple (« Ajouter à l'app Cartes Apple », nom français d'Apple Wallet) et Google
+  (« Ajouter au Google Wallet »), demandés par le propriétaire le 2026-11-30, dans
+  `assets/photos/carte-fidelite/badge-*-fr.svg` : fichiers des marques **non modifiés**, même
+  hauteur, **jamais animés** (ni entrée GSAP, ni `.reveal`, ni survol), pas d'ombre ni de version
+  atténuée. Les deux mènent au même formulaire Revoila (il détecte l'appareil ; aucun paramètre
+  pour présélectionner le wallet) ; le JS met seulement le badge de l'appareil du visiteur en
+  premier. Écart connu : Google demande que son bouton appelle directement son API. Ne jamais
+  publier un lien `client.revoila.app/refer/…` ni `api.revoila.app/wallet/…` : ils sont personnels.
+- Visuel : bannière 1128 × 480 de la carte (dépôt Holding, `documents/modeles/carte-fidelite/`)
+  → `assets/photos/carte-fidelite/carte-fidelite-pigeard.*` ; image de partage
+  `og-carte-fidelite.*` (`tools/affiches/og-carte-fidelite.html`, `rendu-visuel.mjs`). Le logo
+  du code Revoila (hébergé chez Google) n'est pas chargé : aucune ressource tierce.
+- RGPD : flux F11 de l'état des lieux, paragraphe `mentions-legales.html#carte-fidelite`.
+- Changement d'avantage (taux, bienvenue, parrainage, seuil) : mettre à jour
+  `carte-fidelite.html` (meta, og, twitter, JSON-LD, hero, pastilles, atouts, étapes,
+  parrainage, FAQ), `llms.txt` et l'image de partage.
 
 ## Équipe : aperçu de l'accueil (depuis le 2026-10-08)
 

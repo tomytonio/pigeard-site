@@ -80,6 +80,10 @@ header.nav.scrolled{background:rgba(14,13,11,.74);backdrop-filter:blur(14px);bor
 .nav-links a{font-size:clamp(.875rem,.35rem + .85vw,1rem);letter-spacing:.04em;color:var(--blanc-chaud);position:relative}
 /* liens en blanc (demande du propriétaire, 2026-11-13) : le survol, qui éclaircissait le gris, montre maintenant le trait vert de la page active */
 .nav-links a:hover::after,.nav-links a.active::after{content:"";position:absolute;left:0;bottom:-6px;width:100%;height:1px;background:var(--vert)}
+/* 6e onglet « Carte fidélité » (2026-11-30) : sous 1240 px il devient « Fidélité » et l'écart
+   se resserre (16 px à 981 px → 26 px), sinon le menu passe sur deux lignes entre 981 et 1100 px. */
+.nav-links .nl-court{display:none}
+@media(max-width:1239px){.nav-links{gap:clamp(16px,3.2vw - 15px,26px)}.nav-links .nl-long{display:none}.nav-links .nl-court{display:inline}}
 .nav-cta{font-size:.8rem;letter-spacing:.08em;font-weight:600;text-transform:uppercase;color:#0E0D0B;background:var(--corail);padding:11px 20px;border-radius:100px;border:none;transition:transform .35s var(--ease),box-shadow .35s,background .35s}
 .nav-cta:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(255,98,91,.6);background:#FF7A72}
 .burger{display:none;background:none;border:none;color:var(--blanc-chaud);font-size:1.5rem;position:relative}
