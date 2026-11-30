@@ -226,7 +226,8 @@ commentaires de code, échanges avec le propriétaire.
   `carte-fidelite.html` (meta, og, twitter, JSON-LD, liste de l'en-tête, pastilles, étapes,
   parrainage, FAQ), la section `#fidelite` de `index.html`, `llms.txt`, le visuel « pass » et
   l'image de partage. Changement de lien d'inscription : `carte-fidelite.html` (6 liens + QR
-  code), `index.html` (bouton « Obtenir ma carte ») et le QR code du visuel « pass » (à re-rendre).
+  code), `index.html` (bouton « Obtenir ma carte ») et le QR code du visuel « pass » (à re-rendre,
+  puis changer son `?v=` dans les deux pages : les images restent 30 jours en cache).
 
 ## Équipe : aperçu de l'accueil (depuis le 2026-10-08)
 
