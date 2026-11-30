@@ -169,6 +169,27 @@
 .iris-mini:hover .im-thumbs .th:nth-child(1){transform:rotate(-11deg) translateX(-3px)}
 .iris-mini:hover .im-thumbs .th:nth-child(3){transform:rotate(12deg) translateX(3px)}
 @media(max-width:700px){.iris-mini{margin-top:34px;padding:14px 16px;gap:16px}.im-pol{width:108px;padding:5px 5px 26px}.im-pol .im-prenom{font-size:1.2rem;bottom:4px}.im-thumbs{display:none}.im-et{display:none}}
+/* ── carte fidélité (après les avis) ── */
+#fidelite{position:relative;overflow:hidden}
+#fidelite::before{content:"";position:absolute;width:min(70vw,760px);aspect-ratio:1;right:-12%;top:50%;transform:translateY(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,98,91,.16),rgba(209,163,121,.06) 60%,transparent 100%);pointer-events:none}
+.fid-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(36px,6vw,90px);align-items:center}
+.fid-pill{display:inline-flex;align-items:center;gap:9px;font-size:.7rem;font-weight:700;letter-spacing:.16em;line-height:1.3;text-transform:uppercase;color:#0E0D0B;background:var(--corail);padding:7px 14px;border-radius:100px}
+.fid-pill i{width:7px;height:7px;border-radius:50%;background:#0E0D0B}
+.fid-h2{font-family:var(--serif);font-weight:700;font-size:clamp(2.3rem,5.2vw,3.8rem);line-height:1.03;letter-spacing:-.02em;margin-top:22px}
+.fid-h2 em{font-style:italic;color:var(--corail)}
+.fid-intro{margin-top:18px;color:var(--creme);font-size:1.05rem;max-width:46ch}
+.fid-liste{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.fid-liste li{display:flex;gap:13px;align-items:flex-start;font-size:1.02rem;line-height:1.45;color:var(--creme)}
+.fid-liste li::before{content:"✓";flex-shrink:0;width:24px;height:24px;border-radius:50%;background:var(--corail);color:#0E0D0B;font-size:.75rem;font-weight:700;display:grid;place-items:center}
+.fid-liste b{color:var(--blanc-chaud);font-weight:700}
+.fid-cta{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
+.fid-carte{margin:0 auto;width:100%;max-width:320px;text-align:center}
+.fid-carte img{display:block;width:100%;height:auto;transform:rotate(3deg);filter:drop-shadow(0 40px 50px rgba(0,0,0,.6))}
+.fid-carte figcaption{margin-top:26px}
+.fid-carte .hand{display:block;font-size:1.8rem;transform:rotate(-2deg)}
+.fid-carte small{display:block;margin:6px -40px 0;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:900px){.fid-grid{grid-template-columns:1fr}.fid-carte{max-width:260px}}
+@media(max-width:600px){.fid-liste li{font-size:.98rem}.fid-carte{max-width:230px}}
 </style>
 <script type="speculationrules">
 {"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}
@@ -421,6 +442,32 @@
   </div>
 </section>
 
+<!-- CARTE FIDÉLITÉ — annonce après les avis (2026-11-30, demande du propriétaire ; détails et sources : carte-fidelite.html) -->
+<section class="sec" id="fidelite">
+  <div class="wrap fid-grid">
+    <div class="reveal">
+      <span class="fid-pill" id="fidPill" data-lancement="2027-01-01"><i aria-hidden="true"></i><span>Nouveau · dès le 1er janvier 2027</span></span>
+      <h2 class="fid-h2">Votre fidélité,<br><em>récompensée</em>.</h2>
+      <p class="fid-intro">La carte fidélité Pigeard est gratuite et tient dans votre téléphone.</p>
+      <ul class="fid-liste">
+        <li><span><b>5&nbsp;€ offerts</b> à la création de votre carte</span></li>
+        <li><span><b>5&nbsp;% de cashback</b> sur chaque achat dès 10&nbsp;€</span></li>
+        <li><span><b>10&nbsp;€ + 10&nbsp;€</b> pour vous et chaque proche parrainé</span></li>
+        <li><span><b>Sans date d'expiration</b>, dans nos 3 magasins</span></li>
+        <li><span><b>Aucune application</b>&nbsp;: la carte se met à jour toute seule</span></li>
+      </ul>
+      <div class="fid-cta">
+        <a class="btn btn--primary" href="carte-fidelite.html">Découvrir la carte <span class="arr">→</span></a>
+        <a class="btn btn--ghost" href="https://client.revoila.app/enroll/a39790f9-c9c0-4f22-81fa-715c67052049" target="_blank" rel="noopener">Obtenir ma carte <span class="arr">↗</span></a>
+      </div>
+    </div>
+    <figure class="fid-carte reveal">
+      <a href="carte-fidelite.html" tabindex="-1" aria-hidden="true"><picture><source srcset="assets/photos/carte-fidelite/carte-fidelite-pass.webp" type="image/webp"><img src="assets/photos/carte-fidelite/carte-fidelite-pass.png" alt="" width="800" height="1184" loading="lazy" decoding="async"></picture></a>
+      <figcaption><span class="hand">toujours dans votre téléphone</span><small>Illustration · Apple Wallet · Google Wallet</small></figcaption>
+    </figure>
+  </div>
+</section>
+
 <!-- MARQUEE -->
 <section class="marquee-wrap" aria-hidden="true">
   <div class="marquee" id="marquee">
@@ -484,6 +531,9 @@
 <script src="assets/js/site.js?v=20261112"></script>
 <script src="assets/js/avis.js?v=20261022" defer></script>
 <script>
+/* Carte fidélité : après le lancement (heure locale du visiteur), la pastille ne parle plus de date. */
+(function(){var p=document.getElementById('fidPill');if(!p)return;var t=p.getAttribute('data-lancement').split('-');
+  if(Date.now()>=new Date(+t[0],+t[1]-1,+t[2]).getTime())p.lastElementChild.textContent='Nouveau dans nos 3 magasins';})();
 /* stries lumineuses */
 (function(){var s=document.getElementById('streaks');if(!s)return;var h='';for(var i=0;i<6;i++){var l=10+i*14+Math.random()*4;h+='<span class="streak" style="left:'+l+'%;animation:drift '+(14+i*2.5)+'s linear '+(i*-3)+'s infinite"></span>';}s.innerHTML=h;var st=document.createElement('style');st.textContent='@keyframes drift{0%{transform:translateY(-6%) rotate(14deg)}100%{transform:translateY(6%) rotate(14deg)}}';document.head.appendChild(st);})();
 
