@@ -112,7 +112,7 @@ commentaires de code, échanges avec le propriétaire.
   affiches imprimables, composés en HTML avec la charte du site puis rendus via
   Playwright — `rendu-story.mjs` (1080×1920), `rendu-affiche.mjs` (A3
   portrait, PNG 300 dpi + PDF), `rendu-a4.mjs` (A4 `paysage` ou `portrait`,
-  PNG 300 dpi + PDF) ou `rendu-ecran.mjs` (écrans : PNG en définition simple
+  PNG 300 dpi + PDF ; 5e argument facultatif : ancre `'#variante'`, comme `rendu-ecran.mjs`) ou `rendu-ecran.mjs` (écrans : PNG en définition simple
   et double, ex. 1080×1920 + 2160×3840 ; 5e argument facultatif : ancre `'#variante'` lue par
   le HTML) ; `rendu-visuel.mjs` (taille libre → JPEG +
   WebP) pour les visuels publiés sur le site (galeries des fiches marques) ;
@@ -230,6 +230,14 @@ commentaires de code, échanges avec le propriétaire.
   en avant, 5 avantages en liste, grand QR code d'inscription (code Revoila tel quel, décodé et
   vérifié sur les rendus) avec les badges Apple / Google (Apple prévoit son badge sur un support
   imprimé accompagné d'un QR code). Nouveau lien d'inscription → refaire le QR et les rendus.
+- **Affiche A4 portrait** pour les magasins (2026-11-30) : `tools/affiches/carte-fidelite-affiche-a4.html`,
+  déclinaison imprimable de l'écran 9:16 (mêmes textes ; carte à gauche, avantages à droite, grand QR
+  code de 57 mm avec les badges). Deux versions, PNG 2480×3508 (300 dpi) + PDF A4 (les PDF ne sont pas
+  commités, `*.pdf` ignoré : les refaire avec la commande) : `node rendu-a4.mjs
+  carte-fidelite-affiche-a4.html carte-fidelite-affiche-a4.png carte-fidelite-affiche-a4.pdf portrait`
+  (« dès le 1er janvier 2027 ») et même commande avec les sorties `carte-fidelite-affiche-a4-permanente.*`
+  et `'#permanente'` en 5e argument. Fond sombre jusqu'au bord, contenu à ≥ 12 mm du bord. QR décodé et
+  vérifié sur les deux rendus. Nouveau lien ou avantage → refaire aussi cette affiche.
 - RGPD : flux F11 de l'état des lieux, paragraphe `mentions-legales.html#carte-fidelite`.
 - Changement d'avantage (taux, bienvenue, parrainage, seuil) : mettre à jour
   `carte-fidelite.html` (meta, og, twitter, JSON-LD, liste de l'en-tête, pastilles, étapes,
