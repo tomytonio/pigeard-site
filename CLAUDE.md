@@ -226,13 +226,23 @@ commentaires de code, échanges avec le propriétaire.
   PNG 1080×1920 et 2160×3840, en deux versions : pastille « Nouveau · dès le 1er janvier 2027 »
   (`node rendu-ecran.mjs carte-fidelite-ecran-vitrine-9x16.html carte-fidelite-ecran-vitrine-9x16
   1080 1920`, jusqu'au 31/12/2026) et « Nouveau dans nos 3 magasins » (même commande, sortie
-  `carte-fidelite-ecran-vitrine-9x16-permanente`, 5e argument `'#permanente'`). Carte (bannière)
-  en avant, 5 avantages en liste, grand QR code d'inscription (code Revoila tel quel, décodé et
-  vérifié sur les rendus) avec les badges Apple / Google (Apple prévoit son badge sur un support
-  imprimé accompagné d'un QR code). Nouveau lien d'inscription → refaire le QR et les rendus.
+  `carte-fidelite-ecran-vitrine-9x16-permanente`, 5e argument `'#permanente'`). **Le cashback de
+  5 % est l'élément principal** (demande du propriétaire, 2026-12-01) : grand « 5 % » corail et
+  « de cashback sur chaque achat dès 10 € », calés sur les marges ; au-dessus, le titre « Votre
+  fidélité, récompensée. » sur une ligne ; en dessous, la carte (bannière), les 4 autres avantages
+  en liste, puis le grand QR code d'inscription (code Revoila tel quel, décodé et vérifié sur les
+  rendus) avec les badges Apple / Google (Apple prévoit son badge sur un support imprimé
+  accompagné d'un QR code). La ligne « 5 % de cashback » de la liste et la pastille « 5 %
+  remboursés » de la carte ont été retirées (redites). Nouveau lien d'inscription → refaire le QR
+  et les rendus.
+  - **Chiffres en grand dans un titre** : par défaut, Playfair Display dessine des chiffres
+    elzéviriens (le 5 descend sous la ligne, le % le dépasse) ; pour un grand chiffre, ajouter
+    `font-variant-numeric:lining-nums` (chiffres alignés, présents dans la police auto-hébergée).
 - **Affiche A4 portrait** pour les magasins (2026-11-30) : `tools/affiches/carte-fidelite-affiche-a4.html`,
-  déclinaison imprimable de l'écran 9:16 (mêmes textes ; carte à gauche, avantages à droite, grand QR
-  code de 57 mm avec les badges). Deux versions, PNG 2480×3508 (300 dpi) + PDF A4 (les PDF ne sont pas
+  déclinaison imprimable de l'écran 9:16 dans sa composition du 2026-11-30 (titre en grand, carte à
+  gauche, 5 avantages à droite dont le cashback, grand QR code de 57 mm avec les badges) : la mise
+  en avant du cashback du 2026-12-01 n'a été demandée que pour l'écran, l'affiche A4 n'a pas été
+  modifiée. Deux versions, PNG 2480×3508 (300 dpi) + PDF A4 (les PDF ne sont pas
   commités, `*.pdf` ignoré : les refaire avec la commande) : `node rendu-a4.mjs
   carte-fidelite-affiche-a4.html carte-fidelite-affiche-a4.png carte-fidelite-affiche-a4.pdf portrait`
   (« dès le 1er janvier 2027 ») et même commande avec les sorties `carte-fidelite-affiche-a4-permanente.*`
