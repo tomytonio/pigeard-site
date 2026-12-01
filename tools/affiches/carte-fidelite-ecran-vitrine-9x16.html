@@ -13,11 +13,13 @@
 
   Charte du site (couleurs de assets/css/site.css, polices de assets/css/fonts.css).
 
-  Composition (2026-12-01, demande du propriétaire : mettre le cashback de 5 % en avant) :
-  le grand « 5 % » et « de cashback sur chaque achat dès 10 € » sont l'élément principal, calés
-  sur les marges (60 → 1020 px) ; le titre « Votre fidélité, récompensée. » tient sur une ligne
-  au-dessus ; la carte et les quatre autres avantages suivent. La ligne « 5 % de cashback » de la
-  liste et la pastille « 5 % remboursés » de la carte, devenues des redites, sont retirées.
+  Composition (2026-12-01) : le propriétaire a demandé de mettre le cashback de 5 % en avant,
+  puis a jugé « trop gros » un premier essai (un « 5 % » géant sur toute la largeur) et a demandé
+  plus simple. D'où cette version : la construction de l'affiche du 2026-11-30, où la grande
+  ligne corail du titre dit « 5 % de cashback » (à la taille du titre d'origine), avec le slogan
+  « Votre fidélité, récompensée. » sur une ligne au-dessus et « sur chaque achat dès 10 € » en
+  dessous. La ligne « 5 % de cashback » de la liste et la pastille « 5 % remboursés » de la
+  carte, devenues des redites, sont retirées.
   Le « 5 » est en chiffres alignés (font-variant-numeric:lining-nums) : par défaut, Playfair
   Display dessine des chiffres elzéviriens et le 5 descend sous la ligne.
 
@@ -53,9 +55,8 @@
   body{
     position:relative;font-family:var(--sans);color:var(--blanc-chaud);
     background:
-      radial-gradient(620px 520px at 300px 560px, rgba(255,98,91,.20), transparent 75%),
-      radial-gradient(560px 480px at 1000px 300px, rgba(126,140,90,.15), transparent 75%),
-      radial-gradient(600px 520px at 900px 1000px, rgba(255,98,91,.13), transparent 75%),
+      radial-gradient(640px 560px at 900px 820px, rgba(255,98,91,.22), transparent 75%),
+      radial-gradient(560px 480px at 80px 260px, rgba(126,140,90,.16), transparent 75%),
       radial-gradient(560px 460px at 140px 1780px, rgba(209,163,121,.12), transparent 75%),
       var(--noir);
     -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
@@ -63,46 +64,39 @@
   .grain{position:absolute;inset:0;z-index:9;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
-  .logo{position:absolute;left:50%;top:70px;height:84px;transform:translateX(-50%)}
+  .logo{position:absolute;left:50%;top:84px;height:92px;transform:translateX(-50%)}
 
-  .haut{position:absolute;left:60px;right:60px;top:190px;text-align:center}
+  .haut{position:absolute;left:60px;right:60px;top:236px;text-align:center}
   .pill{display:inline-flex;align-items:center;gap:14px;font-size:25px;font-weight:700;letter-spacing:.16em;
     line-height:1;text-transform:uppercase;color:#0E0D0B;background:var(--corail);padding:15px 28px 14px;border-radius:100px}
   .pill i{width:11px;height:11px;border-radius:50%;background:#0E0D0B}
+  /* le slogan sur une ligne, puis le cashback en grande ligne corail (taille du titre d'origine) */
   h1{font-family:var(--serif);font-weight:800;font-size:62px;line-height:1.1;letter-spacing:-.015em;margin-top:28px}
   h1 em{font-style:italic;font-weight:700}
-
-  /* le cashback, mis en avant : le grand « 5 % » à gauche, les mots à droite, posés sur la même
-     ligne de base (« last baseline ») ; le haut du « de » est à la hauteur du haut du 5.
-     Taille des mots ou du chiffre modifiée → revoir cet alignement et la largeur (60 → 1020 px). */
-  .hero{position:absolute;left:60px;right:60px;top:358px;display:flex;justify-content:space-between;align-items:last baseline}
-  .chiffre{font-family:var(--serif);font-weight:900;font-size:390px;line-height:1;color:var(--corail);
-    font-variant-numeric:lining-nums;white-space:nowrap;margin-left:-12px}
-  .chiffre span{margin-left:.07em} /* espace fine entre le 5 et le % */
-  .mots{display:flex;flex-direction:column;align-items:flex-start}
-  .mots em{font-family:var(--serif);font-style:italic;font-weight:700;font-size:102px;line-height:100px;letter-spacing:-.01em;color:var(--blanc-chaud)}
-  .mots span{font-size:44px;font-weight:600;line-height:56px;color:var(--creme);white-space:nowrap}
-  .mots em + span{margin-top:8px}
+  .cashback em{display:block;margin-top:16px;font-family:var(--serif);font-style:italic;font-weight:700;font-size:124px;line-height:1;
+    letter-spacing:-.02em;color:var(--corail);font-variant-numeric:lining-nums}
+  .cashback em span{margin-left:.15em} /* espace fine entre le 5 et le % */
+  .cashback > span{display:block;margin-top:12px;font-size:44px;font-weight:600;line-height:1.2;color:var(--creme)}
 
   /* la carte */
-  .carte{position:absolute;left:50%;top:806px;width:680px;margin-left:-340px;transform:rotate(-4deg)}
-  .carte img{display:block;width:100%;height:auto;border-radius:28px;
+  .carte{position:absolute;left:50%;top:664px;width:780px;margin-left:-390px;transform:rotate(-4deg)}
+  .carte img{display:block;width:100%;height:auto;border-radius:30px;
     box-shadow:0 0 0 2px rgba(239,233,223,.16),0 50px 90px -30px rgba(0,0,0,.95)}
   .pastille{position:absolute;font-size:26px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
     padding:14px 24px 13px;border-radius:100px;white-space:nowrap;box-shadow:0 18px 36px -14px rgba(0,0,0,.75)}
   .pastille--a{right:-34px;top:-30px;background:var(--creme);color:var(--encre,#26231C);transform:rotate(4deg)}
-  .main{position:absolute;right:126px;top:1106px;font-family:var(--hand);font-size:52px;line-height:1;color:var(--camel);transform:rotate(-4deg)}
+  .main{position:absolute;right:92px;top:1070px;font-family:var(--hand);font-size:52px;line-height:1;color:var(--camel);transform:rotate(-4deg)}
 
   /* les autres avantages, point par point */
-  .liste{position:absolute;left:112px;right:60px;top:1200px;list-style:none;display:flex;flex-direction:column;gap:16px}
+  .liste{position:absolute;left:112px;right:60px;top:1158px;list-style:none;display:flex;flex-direction:column;gap:17px}
   .liste li{display:flex;align-items:center;gap:24px;font-size:37px;line-height:1.2;color:var(--creme);white-space:nowrap}
   .liste li::before{content:"";flex-shrink:0;width:46px;height:46px;border-radius:50%;
     background:var(--corail) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%230E0D0B' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/26px no-repeat}
   .liste b{font-weight:800;color:var(--blanc-chaud)}
 
   /* inscription : QR code */
-  .inscription{position:absolute;left:60px;right:60px;top:1472px;display:flex;align-items:center;gap:40px;
-    padding:26px 36px;border-radius:30px;border:1px solid var(--ligne);
+  .inscription{position:absolute;left:60px;right:60px;top:1444px;display:flex;align-items:center;gap:40px;
+    padding:30px 36px;border-radius:30px;border:1px solid var(--ligne);
     background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.018))}
   .qr{flex-shrink:0;width:280px;height:280px;background:#fff;border-radius:22px;padding:14px}
   .qr svg{display:block;width:100%;height:100%}
@@ -113,7 +107,7 @@
   .badges{display:flex;gap:16px;margin-top:22px;align-items:center}
   .badges img{height:62px;width:auto;display:block}
 
-  .pied{position:absolute;left:0;right:0;bottom:42px;text-align:center;
+  .pied{position:absolute;left:0;right:0;bottom:46px;text-align:center;
     font-size:22px;letter-spacing:.3em;text-indent:.3em;text-transform:uppercase;color:rgba(231,221,203,.6)}
   .pied b{font-weight:700;color:rgba(231,221,203,.88)}
 </style>
@@ -124,11 +118,7 @@
   <div class="haut">
     <span class="pill"><i></i><span id="pill">Nouveau · dès le 1er janvier 2027</span></span>
     <h1>Votre fidélité, <em>récompensée.</em></h1>
-  </div>
-
-  <div class="hero">
-    <p class="chiffre">5<span>%</span></p>
-    <p class="mots"><em>de</em><em>cashback</em><span>sur chaque achat</span><span>dès 10&nbsp;€</span></p>
+    <p class="cashback"><em>5<span>%</span> de cashback</em><span>sur chaque achat dès 10&nbsp;€</span></p>
   </div>
 
   <figure class="carte">
