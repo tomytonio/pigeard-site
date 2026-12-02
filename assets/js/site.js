@@ -391,7 +391,8 @@
    ============================================================ */
 (function(){
   if(!window.fetch || !document.querySelector('header.nav')) return;
-  if(/\/mentions-legales(\.html)?$/.test(location.pathname)) return;
+  // Ni sur les mentions légales, ni sur la page « Laissez-nous un avis » (on y vient pour noter un magasin).
+  if(/\/(mentions-legales|avis)(\.html)?$/.test(location.pathname)) return;
   var VERSION = '20261103b';
   var apercu = false;
   try{

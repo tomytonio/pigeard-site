@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Laissez-nous un avis — Pigeard Opticiens</title>
+<meta name="description" content="Donnez votre avis sur Google à votre magasin Pigeard Opticiens : Nogent-le-Rotrou, Brou ou La Loupe. Une minute suffit, merci !" />
+<!-- Page utilitaire (lien des cartes de fidélité Revoila, pied de page) : hors index et hors sitemap. -->
+<meta name="robots" content="noindex,follow" />
+<link rel="canonical" href="https://www.pigeard-opticiens.fr/avis.html" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="fr_FR" />
+<meta property="og:site_name" content="Pigeard Opticiens" />
+<meta property="og:url" content="https://www.pigeard-opticiens.fr/avis.html" />
+<meta property="og:title" content="Laissez-nous un avis — Pigeard Opticiens" />
+<meta property="og:description" content="Nogent-le-Rotrou, Brou ou La Loupe : donnez votre avis sur Google en une minute." />
+<meta property="og:image" content="https://www.pigeard-opticiens.fr/assets/photos/histoire-famille.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="800" />
+<link rel="preload" href="assets/fonts/karla-normal-300-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/playfair-display-italic-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/playfair-display-normal-400-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/brand/favicon-180.png">
+<link rel="stylesheet" href="assets/css/site.css?v=20261130">
+<!-- Écran de chargement (une fois par visite) : voile immédiat + logique dans loader.js -->
+<style>html.pg-loading{overflow:hidden}html.pg-loading::before{content:"";position:fixed;inset:0;z-index:11000;background:#26231C;pointer-events:none;animation:pg-voile .5s ease 3.8s forwards}@keyframes pg-voile{to{opacity:0;visibility:hidden}}</style>
+<script>try{if(!document.prerendering&&!sessionStorage.getItem('pg-loader-vu')&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('pg-loading')}catch(e){}</script>
+<script src="assets/js/loader.js" defer></script>
+<style>
+.avis-hero-bg{position:absolute;inset:0;overflow:hidden;z-index:1}
+/* ── 3 cartes magasins : chaque carte entière est le lien vers la fiche avis Google ── */
+.avis-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.avis-card{display:flex;flex-direction:column;border:1px solid var(--ligne);border-radius:18px;padding:34px 30px 30px;background:var(--noir-2);color:inherit;text-decoration:none;transition:transform .55s var(--ease),border-color .55s}
+.avis-card:hover{transform:translateY(-6px);border-color:rgba(255,98,91,.55)}
+.avis-card:focus-visible{outline:3px solid var(--corail);outline-offset:4px}
+.avis-card .etoiles{font-family:Arial,Helvetica,sans-serif;font-size:1.25rem;letter-spacing:3px;color:var(--moutarde);line-height:1}
+.avis-card .city{font-family:var(--serif);font-size:clamp(1.7rem,3vw,2.1rem);font-weight:700;color:var(--creme);margin-top:20px;line-height:1.1}
+.avis-card .addr{color:var(--muted);font-size:.92rem;margin-top:10px;line-height:1.55}
+.avis-card .btn{margin-top:28px;align-self:flex-start}
+.avis-card:hover .btn--primary{box-shadow:0 12px 30px -8px rgba(255,98,91,.6);background:#FF7A72}
+.avis-card:hover .btn .arr{transform:translateX(5px)}
+.avis-note{max-width:62ch;margin:34px auto 0;text-align:center;color:var(--muted);font-size:.92rem;line-height:1.65}
+.avis-merci{display:block;text-align:center;margin-top:26px;font-family:var(--hand);font-size:clamp(1.9rem,4vw,2.5rem);color:var(--vert-clair);line-height:1.1}
+@media(max-width:900px){.avis-grid{grid-template-columns:1fr;max-width:520px;margin:0 auto}#choixMag{display:flex;max-width:520px;margin-inline:auto!important}}
+</style>
+<script type="speculationrules">
+{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}
+</script>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+<a class="skip-link" href="#top">Aller au contenu</a>
+<div class="grain"></div><div class="progress" id="progress"></div>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <a href="index.html"><img class="nav-logo" src="assets/brand/pigeard-logo-white.svg" alt="Pigeard — créateur de regards depuis 1863"></a>
+  <nav class="nav-links">
+    <a href="histoire.html">Notre histoire</a>
+    <a href="services.html">Nos expertises</a>
+    <a href="marques.html">Nos marques</a>
+    <a href="equipe.html">L'équipe</a>
+    <a href="magasins.html">Magasins</a>
+    <a href="carte-fidelite.html"><span class="nl-long">Carte fidélité</span><span class="nl-court">Fidélité</span></a>
+  </nav>
+  <button class="nav-cta" onclick="location.href='magasins.html#rdv'">Prendre rendez-vous</button>
+  <button class="burger" aria-label="Ouvrir le menu">☰</button>
+</header>
+<div class="mobile-menu"><button class="close" aria-label="Fermer">✕</button>
+  <a href="histoire.html">Notre histoire</a><a href="services.html">Nos expertises</a><a href="marques.html">Nos marques</a><a href="equipe.html">L'équipe</a><a href="magasins.html">Magasins</a><a href="carte-fidelite.html">Carte fidélité</a><a href="magasins.html#rdv">Prendre rendez-vous</a>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero" id="top">
+  <div class="avis-hero-bg">
+    <div class="blob c" style="width:38vw;height:38vw;top:-8%;right:-4%;opacity:.24"></div>
+    <div class="blob v" style="width:26vw;height:26vw;bottom:-10%;left:-5%;opacity:.22"></div>
+  </div>
+  <div class="wrap" style="position:relative;z-index:2">
+    <span class="eyebrow reveal">Votre avis compte</span>
+    <h1 class="reveal" id="heroH1">Laissez-nous un avis</h1>
+    <p class="lede reveal">Quelques mots sur Google, une minute à peine&nbsp;: c'est la plus belle façon de nous dire merci, et d'aider d'autres personnes à trouver leur opticien.</p>
+  </div>
+</section>
+
+<!-- LES 3 MAGASINS -->
+<!-- Liens courts fournis par le propriétaire le 2026-12-02, un par fiche avis Google. -->
+<section class="sec wrap" aria-labelledby="choixMag">
+  <h2 class="eyebrow reveal" id="choixMag" style="margin:0 0 28px">Choisissez votre magasin</h2>
+  <div class="avis-grid">
+    <a class="avis-card reveal" href="https://s06.fr/kfszlp" target="_blank" rel="noopener" aria-label="Donner mon avis sur Google au magasin de Nogent-le-Rotrou (nouvel onglet)">
+      <span class="etoiles" aria-hidden="true">★★★★★</span>
+      <span class="city">Nogent-le-Rotrou</span>
+      <span class="addr">4 rue Gouverneur<br>28400 Nogent-le-Rotrou</span>
+      <span class="btn btn--primary">Donner mon avis <span class="arr">↗</span></span>
+    </a>
+    <a class="avis-card reveal" href="https://s06.fr/sm57dn" target="_blank" rel="noopener" aria-label="Donner mon avis sur Google au magasin de Brou (nouvel onglet)">
+      <span class="etoiles" aria-hidden="true">★★★★★</span>
+      <span class="city">Brou</span>
+      <span class="addr">1 Place d'Armes<br>28160 Brou</span>
+      <span class="btn btn--primary">Donner mon avis <span class="arr">↗</span></span>
+    </a>
+    <a class="avis-card reveal" href="https://s06.fr/inhn4n" target="_blank" rel="noopener" aria-label="Donner mon avis sur Google au magasin de La Loupe (nouvel onglet)">
+      <span class="etoiles" aria-hidden="true">★★★★★</span>
+      <span class="city">La Loupe</span>
+      <span class="addr">10 Place de l'Hôtel de Ville<br>28240 La Loupe</span>
+      <span class="btn btn--primary">Donner mon avis <span class="arr">↗</span></span>
+    </a>
+  </div>
+  <p class="avis-note reveal">Le lien ouvre la page Google du magasin, où vous pouvez choisir votre note et écrire quelques mots. Google vous demandera de vous connecter à votre compte.</p>
+  <span class="avis-merci reveal">merci, et à très vite&nbsp;!</span>
+</section>
+
+<!-- FOOTER -->
+<footer class="site"><div class="wrap">
+  <div class="foot-top">
+    <div class="foot-brand">
+      <img class="mac" src="assets/brand/macaron-cream.svg" alt="Pigeard depuis 1863" loading="lazy" decoding="async">
+      <h3>Créateur de regards depuis 1863.</h3>
+      <span class="hand">à très vite chez Pigeard</span>
+    </div>
+    <div class="foot-links">
+      <div class="foot-col"><h4>La maison</h4><a href="histoire.html">Notre histoire</a><a href="equipe.html">L'équipe</a><a href="engagements.html">Nos engagements</a><a href="engagements.html#mutuelles">Nos mutuelles</a><a href="carte-fidelite.html">Carte fidélité</a><a href="avis.html">Laissez-nous un avis</a></div>
+      <div class="foot-col"><h4>Expertises</h4><a href="services.html#sur-mesure">Sur mesure</a><a href="services.html#optikid">Optikid</a><a href="services.html#basse-vision">Basse vision</a><a href="services.html#nuance-audio">Nuance Audio</a><a href="lentilles.html">Lentilles en ligne</a><a href="marques.html">Nos marques</a><a href="creations.html">Nos créations</a></div>
+      <div class="foot-col"><h4>Magasins</h4><a href="magasins.html">Nos 3 magasins</a><a href="opticien-nogent-le-rotrou.html">Opticien Nogent-le-Rotrou</a><a href="opticien-brou.html">Opticien Brou</a><a href="opticien-la-loupe.html">Opticien La Loupe</a><a href="contact.html">Contact</a><a href="https://instagram.com/pigeard.opticiens" target="_blank" rel="noopener">Instagram</a><a href="https://facebook.com/pigeard.opticiens" target="_blank" rel="noopener">Facebook</a></div>
+    </div>
+  </div>
+  <div class="foot-bottom"><span>© 2026 Pigeard — Créateur de regards depuis 1863.</span><span><a href="mentions-legales.html">Mentions légales</a> · Nogent-le-Rotrou · Brou · La Loupe</span></div>
+</div></footer>
+
+<!-- LIBS + MOTEUR + SCRIPT PAGE -->
+<script src="assets/js/vendor/gsap.min.js"></script>
+<script src="assets/js/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/js/vendor/lenis.min.js"></script>
+<script src="assets/js/site.js?v=20261202"></script>
+<script>
+if(window.PIGEARD && !PIGEARD.reduce && window.gsap){
+  gsap.from('#heroH1',{y:60,autoAlpha:0,filter:'blur(14px)',duration:1.6,ease:'expo.out',delay:.15});
+  gsap.from('.page-hero .lede,.page-hero .eyebrow',{y:24,autoAlpha:0,duration:1,ease:'power3.out',stagger:.12,delay:.45});
+}
+</script>
+</body>
+</html>

@@ -261,6 +261,27 @@ commentaires de code, échanges avec le propriétaire.
   code), `index.html` (bouton « Obtenir ma carte ») et le QR code du visuel « pass » (à re-rendre,
   puis changer son `?v=` dans les deux pages : les images restent 30 jours en cache).
 
+## Page « Laissez-nous un avis » (depuis le 2026-12-02)
+
+- `avis.html` : lien unique à mettre sur les **cartes de fidélité Revoila**
+  (https://www.pigeard-opticiens.fr/avis.html) et lien « Laissez-nous un avis »
+  du pied de page (colonne « La maison », toutes les pages + gabarit de
+  `build_static.py`). Trois cartes magasin, chacune entièrement cliquable vers
+  la fiche avis Google, par les **liens courts fournis par le propriétaire** :
+  Nogent `https://s06.fr/kfszlp`, Brou `https://s06.fr/sm57dn`, La Loupe
+  `https://s06.fr/inhn4n` (`s06.fr` bloqué depuis les sessions Claude en ligne :
+  destination non vérifiée, à tester sur un téléphone).
+- `noindex,follow`, hors sitemap et hors `llms.txt` (page utilitaire). Ni note
+  ni nombre d'avis affichés (rien à périmer). Le popup d'opération ne
+  s'y affiche pas (même exclusion que les mentions légales, bloc « Popup
+  d'opération » de `site.js`).
+- Règles Google sur les avis : la page s'adresse à tous les clients, sans
+  filtrer les mécontents ni offrir de contrepartie — ne pas y ajouter de
+  récompense (cashback, cadeau) ni de « si vous n'êtes pas satisfait,
+  contactez-nous plutôt ».
+- Liens sortants décrits dans les mentions légales (« Services tiers
+  accessibles par lien ») et dans le flux F6 de l'état des lieux RGPD.
+
 ## Équipe : aperçu de l'accueil (depuis le 2026-10-08)
 
 - Section « Les visages de la maison » de `index.html` (`#teamPiles`, CSS
